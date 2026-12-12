@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './AccountContext';
 import { useLanguage } from './LanguageContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL;
 const AGENT_NAME = 'Lavendir';
@@ -247,7 +248,7 @@ function MessageContent({ text }) {
         lineHeight: 1.45,
         display: 'block',
       }}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(html)}}
     />
   );
 }

@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import EventAdminLayout from './EventAdminLayout';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -349,7 +350,7 @@ export default function SponsorshipAdmin() {
                       {!tier.IsActive && <StatusBadge value="declined" />}
                     </div>
                     {tier.BenefitsHTML && (
-                      <div className="text-xs text-gray-600 mt-1 prose prose-xs max-w-none" dangerouslySetInnerHTML={{ __html: tier.BenefitsHTML }} />
+                      <div className="text-xs text-gray-600 mt-1 prose prose-xs max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(tier.BenefitsHTML)}} />
                     )}
                   </div>
                   <button onClick={() => setEditingTier(tier)} className={btnGhost}>{t('sponsorship_admin.btn_edit')}</button>

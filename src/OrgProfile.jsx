@@ -6,6 +6,7 @@ import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import { useAccount } from './AccountContext';
+import { sanitizeHtml } from './sanitizeHtml';
 const IcoFacebook  = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>;
 const IcoPinterest = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.27-5.38 1.27-5.38s-.32-.65-.32-1.61c0-1.51.87-2.64 1.96-2.64.92 0 1.37.69 1.37 1.53 0 .93-.59 2.33-.9 3.62-.26 1.08.54 1.96 1.6 1.96 1.92 0 3.4-2.02 3.4-4.94 0-2.58-1.86-4.39-4.51-4.39-3.07 0-4.87 2.3-4.87 4.68 0 .93.36 1.92.8 2.46.09.11.1.2.07.31-.08.34-.26 1.08-.3 1.23-.05.2-.17.24-.38.14-1.39-.65-2.26-2.68-2.26-4.32 0-3.51 2.55-6.74 7.36-6.74 3.86 0 6.86 2.75 6.86 6.42 0 3.83-2.41 6.91-5.76 6.91-1.12 0-2.18-.58-2.55-1.27l-.69 2.59c-.25.97-.93 2.18-1.39 2.92.75.23 1.54.36 2.36.36 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>;
 const IcoTwitterX  = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>;
@@ -885,15 +886,15 @@ export default function OrgProfile() {
                 <h2 className="text-lg font-bold mb-3" style={{ color: '#507033' }}>{t('org_profile.biz_about')} {ranch.business_name}</h2>
                 {ranch.description && (
                   <div className="prose prose-sm max-w-none text-sm text-gray-700 leading-relaxed mb-3"
-                    dangerouslySetInnerHTML={{ __html: ranch.description }} />
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(ranch.description)}} />
                 )}
                 {ranch.home_text && (
                   <div style={{ fontSize: '0.95rem', lineHeight: 1.8, color: '#444', marginBottom: '12px' }}
-                    dangerouslySetInnerHTML={{ __html: ranch.home_text }} />
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(ranch.home_text)}} />
                 )}
                 {ranch.home_text2 && (
                   <div style={{ fontSize: '0.95rem', lineHeight: 1.8, color: '#444' }}
-                    dangerouslySetInnerHTML={{ __html: ranch.home_text2 }} />
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(ranch.home_text2)}} />
                 )}
               </div>
             )}

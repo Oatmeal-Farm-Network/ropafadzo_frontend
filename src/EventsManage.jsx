@@ -5,6 +5,7 @@ import AccountLayout from './AccountLayout';
 import EventAdminLayout from './EventAdminLayout';
 import { useAccount } from './AccountContext';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -1006,7 +1007,7 @@ export default function EventsManage() {
                onClick={(e) => e.stopPropagation()}>
             <h3 className="font-bold text-gray-900 mb-2">{t('events_manage.confirm_delete_heading')}</h3>
             <p className="text-sm text-gray-600 mb-5"
-               dangerouslySetInnerHTML={{ __html: t('events_manage.confirm_delete_body', { name: confirmDelete.EventName }) }} />
+               dangerouslySetInnerHTML={{ __html: sanitizeHtml(t('events_manage.confirm_delete_body', { name: confirmDelete.EventName)}) }} />
             <div className="flex justify-end items-center gap-3">
               <button onClick={() => setConfirmDelete(null)}
                       className="px-4 py-2 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50">

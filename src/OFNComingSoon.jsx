@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const ACCENT = '#3D6B34';
 const WARM   = '#f7f2e8';
@@ -145,7 +146,7 @@ export default function OFNComingSoon() {
           <p className="text-sm text-gray-700 leading-relaxed mb-4">{t('ofn_coming_soon.lead_p2')}</p>
           <p
             className="text-sm text-gray-700 leading-relaxed mb-4"
-            dangerouslySetInnerHTML={{ __html: t('ofn_coming_soon.lead_p3') }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(t('ofn_coming_soon.lead_p3'))}}
           />
           <p className="text-sm text-gray-700 leading-relaxed">{t('ofn_coming_soon.lead_p4')}</p>
         </div>
@@ -173,7 +174,7 @@ export default function OFNComingSoon() {
             </h2>
             <p
               className="text-sm text-gray-700 leading-relaxed mb-3"
-              dangerouslySetInnerHTML={{ __html: t('ofn_coming_soon.ai_p1') }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(t('ofn_coming_soon.ai_p1'))}}
             />
             <p className="text-sm text-gray-700 leading-relaxed">{t('ofn_coming_soon.ai_p2')}</p>
             <div className="flex flex-wrap gap-3 mt-4">

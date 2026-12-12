@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import EventAdminLayout from './EventAdminLayout';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -406,7 +407,7 @@ function AddOnsTab({ eventId }) {
                 {i.MaxQuantity && <span className="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">{t('farm_tour_admin.max_label', { n: i.MaxQuantity })}</span>}
                 {!i.IsActive && <span className="text-[10px] bg-gray-200 text-gray-600 px-1.5 py-0.5 rounded">{t('farm_tour_admin.hidden_label')}</span>}
               </div>
-              {i.AddOnDescription && <div className="text-xs text-gray-600 mt-0.5" dangerouslySetInnerHTML={{ __html: i.AddOnDescription }} />}
+              {i.AddOnDescription && <div className="text-xs text-gray-600 mt-0.5" dangerouslySetInnerHTML={{ __html: sanitizeHtml(i.AddOnDescription)}} />}
             </div>
             <div className="flex gap-2 shrink-0">
               <button onClick={() => startEdit(i)} className="text-xs text-gray-500 hover:text-gray-800">{t('farm_tour_admin.btn_edit')}</button>

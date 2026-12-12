@@ -4,6 +4,7 @@ import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import { useAccount } from './AccountContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const GREEN = '#3D6B34';
@@ -968,7 +969,7 @@ function NewslettersTab({ bid }) {
             <div className="text-xs font-semibold text-gray-500">Subject: {preview.subject}</div>
             <div className="text-xs text-gray-400 mb-3">To: {preview.recipient_count} active members</div>
             <div className="text-sm text-gray-700 border border-gray-100 rounded-lg p-3 flex-1 overflow-y-auto max-h-64"
-              dangerouslySetInnerHTML={{ __html: preview.body }} />
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.body)}} />
             <button onClick={send} disabled={sending} className="mt-3 w-full py-2.5 rounded-lg text-white font-bold text-sm disabled:opacity-40" style={{ backgroundColor: GREEN }}>
               {sending ? 'Sending…' : `Send to ${preview.recipient_count} Members`}
             </button>

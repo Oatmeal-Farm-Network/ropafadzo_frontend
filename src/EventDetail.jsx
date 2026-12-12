@@ -8,6 +8,7 @@ import Breadcrumbs from './Breadcrumbs';
 import { useAccount } from './AccountContext';
 import { useLanguage } from './LanguageContext';
 import { typeAdminModule } from './eventTypeAdminMap';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const CREAM = '#f7f2e8';
@@ -484,7 +485,7 @@ export default function EventDetail() {
                   <div
                     className="text-[0.95rem] leading-relaxed prose prose-sm max-w-none"
                     style={{ color: '#444' }}
-                    dangerouslySetInnerHTML={{ __html: ev.EventDescription }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(ev.EventDescription)}}
                   />
                 ) : (
                   <p className="text-[0.95rem] leading-relaxed whitespace-pre-line" style={{ color: '#444' }}>

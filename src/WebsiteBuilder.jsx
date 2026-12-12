@@ -6,6 +6,7 @@ import AccountLayout from './AccountLayout';
 import { useAccount } from './AccountContext';
 import WebsiteAIAgent from './WebsiteAIAgent';
 import { LivestockAnimalDetailContent } from './LivestockAnimalDetail';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL;
 const SITE_BASE_URL = 'https://www.OatmealFarmNetwork.com';
@@ -2407,7 +2408,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
             <h1 style={{ color: '#fff', fontSize: '2rem', fontWeight: 800, margin: '0 0 0.5rem', lineHeight: 1.2 }}>
               {d.headline || 'Your Headline'}
             </h1>
-            {d.subtext && <div className="site-rte" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.05rem', margin: '0 0 1.2rem' }} dangerouslySetInnerHTML={{ __html: d.subtext }} />}
+            {d.subtext && <div className="site-rte" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.05rem', margin: '0 0 1.2rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.subtext)}} />}
             {d.cta_text && (
               <span style={{ display: 'inline-block', background: accent, color: '#fff', padding: '0.5rem 1.5rem', borderRadius: 8, fontWeight: 700, fontSize: '0.95rem' }}>
                 {d.cta_text}
@@ -2488,7 +2489,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div className="rte-body">
                     {hasHeading && <h2 style={headingTypoStyle(d.heading_style, site)}>{d.heading}</h2>}
-                    {hasBody && <div dangerouslySetInnerHTML={{ __html: addLinkTargets(d.body) }} />}
+                    {hasBody && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(addLinkTargets(d.body))}} />}
                   </div>
                 </div>
               )}
@@ -2521,7 +2522,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
                     {imgUrl && <img src={imgUrl} alt={c.image_caption || ''} style={{ width: '100%', display: 'block', borderRadius: 8, marginBottom: 8 }} />}
                     <div className="rte-body">
                       {hasHeading && <h2 style={headingTypoStyle(c.heading_style, site)}>{c.heading}</h2>}
-                      {hasBody && <div dangerouslySetInnerHTML={{ __html: addLinkTargets(c.body) }} />}
+                      {hasBody && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(addLinkTargets(c.body))}} />}
                     </div>
                   </div>
                 );
@@ -2552,8 +2553,8 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
                 <div key={i} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
                   {item.icon_url && <img src={item.icon_url} alt="" style={{ width: 32, height: 32, objectFit: 'contain', flexShrink: 0, borderRadius: 4 }} />}
                   <div>
-                    <div dangerouslySetInnerHTML={{ __html: item.label || 'Link' }} style={{ fontWeight: 600, fontSize: '0.87rem', color: primary }} />
-                    {item.description && <div dangerouslySetInnerHTML={{ __html: item.description }} style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: 2 }} />}
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.label || 'Link')}} style={{ fontWeight: 600, fontSize: '0.87rem', color: primary }} />
+                    {item.description && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.description)}} style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: 2 }} />}
                   </div>
                 </div>
               ))}
@@ -2592,7 +2593,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
       <BlockWrap>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
           {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), textAlign: 'center', marginBottom: '0.5rem' }}>{d.heading}</h2>}
-          {d.sub_heading && <div className="site-rte" style={{ color: '#6B7280', textAlign: 'center', marginBottom: '1.2rem', fontSize: '0.9rem', lineHeight: 1.6 }} dangerouslySetInnerHTML={{ __html: d.sub_heading }} />}
+          {d.sub_heading && <div className="site-rte" style={{ color: '#6B7280', textAlign: 'center', marginBottom: '1.2rem', fontSize: '0.9rem', lineHeight: 1.6 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.sub_heading)}} />}
           <div style={{ background: '#fff', borderRadius: 16, padding: '1.25rem', boxShadow: '0 2px 12px rgba(0,0,0,0.07)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
               <div><label style={lbl}>first name</label><div style={inp}>&nbsp;</div></div>
@@ -2619,7 +2620,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
     return (
       <BlockWrap>
         {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), marginBottom: '0.4rem' }}>{d.heading}</h2>}
-        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
         {(d.show_search || d.show_state_filter) && (
           <div style={{ display: 'flex', gap: 8, marginBottom: '0.8rem' }}>
             {d.show_search && <div style={{ flex: 1, background: '#f3f4f6', borderRadius: 6, padding: '0.45rem 0.7rem', fontSize: '0.82rem', color: '#9ca3af' }}>🔍 Search members…</div>}
@@ -2647,7 +2648,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
     return (
       <BlockWrap>
         {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), marginBottom: '0.4rem' }}>{d.heading}</h2>}
-        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 8, marginBottom: '0.8rem' }}>
           {d.show_name !== false && <div style={{ background: '#f3f4f6', borderRadius: 6, padding: '0.5rem 0.7rem', fontSize: '0.82rem', color: '#9ca3af' }}>Animal name</div>}
           {d.show_reg_number !== false && <div style={{ background: '#f3f4f6', borderRadius: 6, padding: '0.5rem 0.7rem', fontSize: '0.82rem', color: '#9ca3af' }}>Reg #</div>}
@@ -2675,7 +2676,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
     return (
       <BlockWrap>
         {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), marginBottom: '0.4rem' }}>{d.heading}</h2>}
-        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
         <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', background: '#fff' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 2fr', padding: '0.6rem 0.9rem', background: '#f9fafb', fontSize: '0.82rem', fontWeight: 700, color: '#374151' }}>
             <div>Item</div><div style={{ textAlign: 'right' }}>Amount</div><div style={{ paddingLeft: 16 }}>Notes</div>
@@ -2726,7 +2727,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
     return (
       <BlockWrap>
         {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), marginBottom: '0.4rem' }}>{d.heading}</h2>}
-        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '0.9rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
         <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', background: '#fff', maxWidth: 480 }}>
           {rows.length === 0 ? (
             <div style={{ padding: '0.9rem', color: '#9ca3af', fontStyle: 'italic', fontSize: '0.85rem' }}>Click to edit — fill in your weekly hours.</div>
@@ -2877,7 +2878,7 @@ function SimpleBlockPreview({ block, site, businessId, onFieldSave }) {
     return (
       <BlockWrap>
         {d.heading && <h2 style={{ ...headingTypoStyle('h1', site), marginBottom: '0.4rem' }}>{d.heading}</h2>}
-        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '1rem' }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+        {d.intro_body && <div className="site-rte" style={{ color: '#6B7280', fontSize: '0.9rem', marginBottom: '1rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
         {sponsors.length === 0 ? (
           <div style={{ padding: '1.2rem', color: '#9ca3af', fontStyle: 'italic', fontSize: '0.85rem', textAlign: 'center', border: '1px dashed #e5e7eb', borderRadius: 8 }}>
             Click to edit — add sponsor logos.
@@ -3737,7 +3738,7 @@ function renderBlogPostContent(content) {
     blocks = JSON.parse(content);
     if (!Array.isArray(blocks)) throw new Error();
   } catch {
-    return <div style={{ fontSize: '0.9rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word' }} dangerouslySetInnerHTML={{ __html: content }} />;
+    return <div style={{ fontSize: '0.9rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(content)}} />;
   }
   return (
     <>
@@ -3750,7 +3751,7 @@ function renderBlogPostContent(content) {
             </figure>
           );
         }
-        return <div key={i} style={{ fontSize: '0.9rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word', marginBottom: '0.4rem' }} dangerouslySetInnerHTML={{ __html: block.content || '' }} />;
+        return <div key={i} style={{ fontSize: '0.9rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word', marginBottom: '0.4rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(block.content || '')}} />;
       })}
     </>
   );
@@ -3841,9 +3842,9 @@ function TestimonialsBlockCanvas({ block, site, businessId, onFieldSave }) {
         ) : (d.heading || d.intro_body) ? (
           <div style={{ padding: '1.75rem 2.5rem' }}>
             <div className="rte-body">
-              {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: d.heading }} />}
+              {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.heading)}} />}
               {d.intro_body && (
-                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />
+                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />
               )}
             </div>
           </div>
@@ -3856,7 +3857,7 @@ function TestimonialsBlockCanvas({ block, site, businessId, onFieldSave }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               {visible.map((t, i) => (
                 <div key={t.TestimonialsID || i} style={{ background: '#f9fafb', borderRadius: 12, padding: '1.25rem', border: '1px solid #e5e7eb' }}>
-                  <div style={{ fontFamily: tFont, fontSize: tSize, color: textColor, lineHeight: 1.6, margin: 0 }} dangerouslySetInnerHTML={{ __html: wrapTestimonialHtml(t.Content, tFont, tSize) }} />
+                  <div style={{ fontFamily: tFont, fontSize: tSize, color: textColor, lineHeight: 1.6, margin: 0 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(wrapTestimonialHtml(t.Content, tFont, tSize))}} />
                   <div style={{ marginTop: '0.75rem', textAlign: 'right' }}>
                     <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: textColor }}>
                       — {(t.AuthorName || 'Anonymous').split(' ')[0]}{(t.City || t.State) ? ', ' + [t.City, t.State].filter(Boolean).join(' ') : ''}
@@ -3933,9 +3934,9 @@ function TestimonialRandomBlockCanvas({ block, site, businessId, onFieldSave }) 
         ) : (d.heading || d.intro_body) ? (
           <div style={{ padding: '1.75rem 2.5rem' }}>
             <div className="rte-body">
-              {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: d.heading }} />}
+              {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.heading)}} />}
               {d.intro_body && (
-                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />
+                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />
               )}
             </div>
           </div>
@@ -3946,7 +3947,7 @@ function TestimonialRandomBlockCanvas({ block, site, businessId, onFieldSave }) 
            : !item ? <p style={{ color: '#9ca3af', fontSize: 13 }}>No testimonials yet.</p>
            : (
             <div>
-              <div style={{ ...tStyle, margin: 0 }} dangerouslySetInnerHTML={{ __html: wrapTestimonialHtml(item.Content, tStyle.fontFamily, tStyle.fontSize) }} />
+              <div style={{ ...tStyle, margin: 0 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(wrapTestimonialHtml(item.Content, tStyle.fontFamily, tStyle.fontSize))}} />
               <div style={{ textAlign: d.align || 'left', marginTop: '0.75rem' }}>
                 <p style={{ ...tStyle, margin: 0, fontWeight: 600 }}>
                   — {(item.AuthorName || 'Anonymous').split(' ')[0]}{(item.City || item.State) ? ', ' + [item.City, item.State].filter(Boolean).join(' ') : ''}
@@ -4185,8 +4186,8 @@ function PackagesBlockCanvas({ block, site, businessId, onFieldSave }) {
       ) : (
         <div style={{ padding: '1.75rem 2.5rem' }}>
           <div className="rte-body">
-            {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: d.heading }} />}
-            {d.intro_body && <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />}
+            {d.heading && <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.heading)}} />}
+            {d.intro_body && <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />}
           </div>
         </div>
       )}
@@ -4565,9 +4566,9 @@ function LivestockBlockCanvas({ block, site, businessId, onFieldSave, mode = 'sa
         ) : (
           <div style={{ padding: '1.75rem 2.5rem' }}>
             <div className="rte-body">
-              <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: d.heading || defaultHeading }} />
+              <HeadTag style={headingTypoStyle(d.heading_style || 'h1', site)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.heading || defaultHeading)}} />
               {d.intro_body && (
-                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: d.intro_body }} />
+                <div style={{ ...bodyBaseStyle, marginTop: 6 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(d.intro_body)}} />
               )}
             </div>
           </div>
@@ -5963,7 +5964,7 @@ function CanvasSiteHeader({ site, pages = [], isMobile = false }) {
         {site.top_bar_enabled && site.top_bar_html && (
           <div style={{ width: '100%', maxWidth: cW, background: site.top_bar_bg_color || '#f8f5ef', padding: '5px 1rem', textAlign: site.top_bar_align || 'right' }}>
             <span style={{ fontSize: 12, color: site.top_bar_text_color || '#333' }}
-              dangerouslySetInnerHTML={{ __html: site.top_bar_html }} />
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(site.top_bar_html)}} />
           </div>
         )}
         {/* Banner */}
@@ -6040,7 +6041,7 @@ function CanvasSiteFooter({ site }) {
       <div style={{ maxWidth: cW, margin: '0 auto' }}>
         {footerHtml ? (
           <div style={{ padding: '0.5rem 1rem', color: '#fff', fontSize: '0.9rem', lineHeight: 1.6 }}
-            dangerouslySetInnerHTML={{ __html: footerHtml }} />
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerHtml)}} />
         ) : null}
       </div>
     </div>
@@ -6080,7 +6081,7 @@ function CanvasSiteFooter({ site }) {
               <div style={{ position: 'relative', maxWidth: cW, margin: '0 auto' }}>
                 {footerHtml ? (
                   <div style={{ padding: '0.5rem 1rem', color: '#fff', fontSize: '0.9rem', lineHeight: 1.6 }}
-                    dangerouslySetInnerHTML={{ __html: footerHtml }} />
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerHtml)}} />
                 ) : null}
               </div>
             </div>
@@ -6093,7 +6094,7 @@ function CanvasSiteFooter({ site }) {
               <div style={{ maxWidth: cW, margin: '0 auto' }}>
                 {footerHtml ? (
                   <div style={{ padding: '1.5rem 1rem', color: '#fff', fontSize: '0.9rem', lineHeight: 1.6 }}
-                    dangerouslySetInnerHTML={{ __html: footerHtml }} />
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerHtml)}} />
                 ) : null}
               </div>
             </div>
@@ -8520,7 +8521,7 @@ function DesignView({ site, onSave, saving, pages = [] }) {
             <div style={{ width: '100%', maxWidth: cW, padding: '4px 10px', textAlign: local.top_bar_align,
               ...(isTranspTopBar ? transpStyle : { background: local.top_bar_bg_color || '#f8f5ef' }) }}>
               <span style={{ fontSize: 11, color: isTranspTopBar ? '#374151' : local.top_bar_text_color, fontFamily: local.font_family }}
-                dangerouslySetInnerHTML={{ __html: local.top_bar_html || '<em>your-email@example.com | 555-123-4567</em>' }} />
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(local.top_bar_html || '<em>your-email@example.com | 555-123-4567</em>')}} />
             </div>
           )}
           {/* Banner constrained to header_content_width */}
@@ -8617,7 +8618,7 @@ function DesignView({ site, onSave, saving, pages = [] }) {
                 <div style={{ maxWidth: cW, margin: '0 auto' }}>
                   {local.footer_html ? (
                     <div style={{ padding: '0.5rem 1rem', color: isTranspFooter ? '#374151' : '#fff', fontSize: '0.82rem', lineHeight: 1.6 }}
-                      dangerouslySetInnerHTML={{ __html: local.footer_html }} />
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(local.footer_html)}} />
                   ) : (
                     <div style={{ padding: '1rem', color: isTranspFooter ? '#9ca3af' : 'rgba(255,255,255,0.35)', fontSize: '0.75rem', fontStyle: 'italic' }}>
                       No footer content — add some in the Footer Content box below.

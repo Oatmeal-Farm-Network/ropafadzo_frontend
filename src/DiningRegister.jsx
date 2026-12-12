@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './AccountContext';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -147,7 +148,7 @@ export default function DiningRegister() {
         <>
           {cfg.Description && (
             <div className="bg-white border border-gray-200 rounded-xl p-4 mb-4 text-sm text-gray-700"
-                 dangerouslySetInnerHTML={{ __html: cfg.Description }} />
+                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.Description)}} />
           )}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-xs">
@@ -241,7 +242,7 @@ export default function DiningRegister() {
 
               {cfg.MenuIntro && (
                 <div className="text-sm text-gray-700 border-l-2 border-[#3D6B34] pl-3"
-                     dangerouslySetInnerHTML={{ __html: cfg.MenuIntro }} />
+                     dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.MenuIntro)}} />
               )}
 
               {courses.length > 0 && (
@@ -267,7 +268,7 @@ export default function DiningRegister() {
                                   {m.ItemName}
                                   {Number(m.UpchargeFee) > 0 && <span className="text-xs text-blue-700 ml-2">(+${Number(m.UpchargeFee).toFixed(2)})</span>}
                                 </div>
-                                {m.ItemDescription && <div className="text-xs text-gray-500" dangerouslySetInnerHTML={{ __html: m.ItemDescription }} />}
+                                {m.ItemDescription && <div className="text-xs text-gray-500" dangerouslySetInnerHTML={{ __html: sanitizeHtml(m.ItemDescription)}} />}
                                 <div className="flex gap-1 mt-1">
                                   {m.IsVegetarian && <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">V</span>}
                                   {m.IsVegan && <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">VG</span>}

@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 const GCP_BUCKET_URL = 'https://storage.googleapis.com/oatmeal-farm-network-images/Animals';
@@ -374,8 +375,8 @@ export default function RanchProfile() {
         {activeTab === 'home' && (
           <div>
             {ranch.home_heading && <h2 style={{ marginBottom: '16px' }}>{ranch.home_heading}</h2>}
-            {ranch.home_text && <div style={{ fontSize: '0.95rem', lineHeight: 1.7, color: '#444', marginBottom: '16px' }} dangerouslySetInnerHTML={{ __html: ranch.home_text }} />}
-            {ranch.home_text2 && <div style={{ fontSize: '0.95rem', lineHeight: 1.7, color: '#444', marginBottom: '24px' }} dangerouslySetInnerHTML={{ __html: ranch.home_text2 }} />}
+            {ranch.home_text && <div style={{ fontSize: '0.95rem', lineHeight: 1.7, color: '#444', marginBottom: '16px' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(ranch.home_text)}} />}
+            {ranch.home_text2 && <div style={{ fontSize: '0.95rem', lineHeight: 1.7, color: '#444', marginBottom: '24px' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(ranch.home_text2)}} />}
 
             {/* Contact info block */}
             <div style={{ backgroundColor: '#f9f9f9', borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>

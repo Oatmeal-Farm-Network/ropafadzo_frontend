@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './AccountContext';
 import ThaiymeChat from './ThaiymeChat';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -145,7 +146,7 @@ export default function SimpleEventRegister() {
         <div className="text-sm text-gray-500 mb-5">{eventType}</div>
 
         {cfg?.Description && (
-          <div className="prose prose-sm max-w-none mb-5" dangerouslySetInnerHTML={{ __html: cfg.Description }} />
+          <div className="prose prose-sm max-w-none mb-5" dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.Description)}} />
         )}
 
         {cfg?.TimezoneNote && (

@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './AccountContext';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -155,7 +156,7 @@ export default function FarmTourRegister() {
         <>
           {cfg.Description && (
             <div className="bg-white border border-gray-200 rounded-xl p-4 mb-4 text-sm text-gray-700"
-                 dangerouslySetInnerHTML={{ __html: cfg.Description }} />
+                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.Description)}} />
           )}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-xs">
@@ -182,19 +183,19 @@ export default function FarmTourRegister() {
               {cfg.DrivingDirections && (
                 <div className="bg-white border border-gray-200 rounded-lg p-3 text-sm">
                   <div className="text-xs font-bold text-gray-500 uppercase mb-1">{t('farm_tour_register.lbl_directions')}</div>
-                  <div dangerouslySetInnerHTML={{ __html: cfg.DrivingDirections }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.DrivingDirections)}} />
                 </div>
               )}
               {cfg.ParkingNotes && (
                 <div className="bg-white border border-gray-200 rounded-lg p-3 text-sm">
                   <div className="text-xs font-bold text-gray-500 uppercase mb-1">{t('farm_tour_register.lbl_parking')}</div>
-                  <div dangerouslySetInnerHTML={{ __html: cfg.ParkingNotes }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.ParkingNotes)}} />
                 </div>
               )}
               {cfg.ThingsToBring && (
                 <div className="bg-white border border-gray-200 rounded-lg p-3 text-sm">
                   <div className="text-xs font-bold text-gray-500 uppercase mb-1">{t('farm_tour_register.lbl_bring')}</div>
-                  <div dangerouslySetInnerHTML={{ __html: cfg.ThingsToBring }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.ThingsToBring)}} />
                 </div>
               )}
             </div>
@@ -293,7 +294,7 @@ export default function FarmTourRegister() {
                       <div key={a.AddOnID} className="flex items-start justify-between border border-gray-200 rounded-lg p-2">
                         <div className="flex-1">
                           <div className="text-sm font-medium">{a.AddOnName} <span className="text-xs text-[#3D6B34] font-semibold">${Number(a.Price).toFixed(2)}</span></div>
-                          {a.AddOnDescription && <div className="text-xs text-gray-500" dangerouslySetInnerHTML={{ __html: a.AddOnDescription }} />}
+                          {a.AddOnDescription && <div className="text-xs text-gray-500" dangerouslySetInnerHTML={{ __html: sanitizeHtml(a.AddOnDescription)}} />}
                         </div>
                         <input
                           type="number" min="0"
@@ -313,7 +314,7 @@ export default function FarmTourRegister() {
                   <h3 className="text-sm font-bold text-amber-800 mb-2">{t('farm_tour_register.lbl_waiver')}</h3>
                   {cfg.WaiverText && (
                     <div className="text-xs text-gray-700 mb-3 max-h-40 overflow-y-auto bg-white border border-amber-100 rounded p-2"
-                         dangerouslySetInnerHTML={{ __html: cfg.WaiverText }} />
+                         dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.WaiverText)}} />
                   )}
                   <label className={lbl}>{t('farm_tour_register.lbl_waiver_sign')}</label>
                   <input value={form.WaiverSignedBy}

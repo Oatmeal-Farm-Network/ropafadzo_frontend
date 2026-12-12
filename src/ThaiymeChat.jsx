@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from './LanguageContext';
 import { useAccount } from './AccountContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API          = import.meta.env.VITE_API_URL || '';
 const AGENT_NAME   = 'Thaiyme';
@@ -92,7 +93,7 @@ function MessageContent({ text }) {
   return (
     <span
       style={{ fontFamily: 'Verdana, Geneva, sans-serif', fontSize: '12pt', lineHeight: 1.45, display: 'block' }}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(html)}}
     />
   );
 }

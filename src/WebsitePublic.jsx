@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageMeta from './PageMeta';
 import { LivestockAnimalDetailContent } from './LivestockAnimalDetail';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -123,7 +124,7 @@ function renderBlogContent(content) {
     blocks = JSON.parse(content);
     if (!Array.isArray(blocks)) throw new Error();
   } catch {
-    return <div style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word' }} dangerouslySetInnerHTML={{ __html: content }} />;
+    return <div style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(content)}} />;
   }
   return (
     <>
@@ -136,7 +137,7 @@ function renderBlogContent(content) {
             </figure>
           );
         }
-        return <div key={i} style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word', marginBottom: '0.5rem' }} dangerouslySetInnerHTML={{ __html: block.content || '' }} />;
+        return <div key={i} style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word', marginBottom: '0.5rem' }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(block.content || '')}} />;
       })}
     </>
   );
@@ -278,7 +279,7 @@ function HeroBlock({ data, site }) {
           {data.subtext && (
             <div className="site-rte" style={{ fontSize: '1.2rem', color: data.image_url ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.85)',
                          fontFamily: site.font_family }}
-                 dangerouslySetInnerHTML={{ __html: addLinkTargets(data.subtext) }} />
+                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(addLinkTargets(data.subtext))}} />
           )}
           {data.cta_text && data.cta_link && (
             <a href={data.cta_link} style={{
@@ -502,7 +503,7 @@ function MultiColumnBlock({ data, site, columnCount }) {
           );
         })}
       </div>
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{ __html: sanitizeHtml(`)
         @media (max-width: 900px) {
           .wb-multicol-public .wb-multicol-public-col { flex: 1 1 100% !important; }
         }
@@ -1261,7 +1262,7 @@ function TestimonialsBlock({ data, site, businessId }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: (data.heading || data.intro_body) ? '1.5rem' : 0 }}>
         {visible.map((t, i) => (
           <div key={t.TestimonialsID || i} style={{ background: '#f9fafb', borderRadius: 12, padding: '1.25rem', border: '1px solid #e5e7eb' }}>
-            <div style={{ fontFamily: tFont, fontSize: tSize, color: textColor, lineHeight: 1.6, margin: 0 }} dangerouslySetInnerHTML={{ __html: wrapTestimonialHtml(t.Content, tFont, tSize) }} />
+            <div style={{ fontFamily: tFont, fontSize: tSize, color: textColor, lineHeight: 1.6, margin: 0 }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(wrapTestimonialHtml(t.Content, tFont, tSize))}} />
             <div style={{ marginTop: '0.75rem', textAlign: 'right' }}>
               <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: textColor }}>
                 — {(() => { const firstName = (t.AuthorName || 'Anonymous').split(' ')[0]; const loc = [t.City, t.State].filter(Boolean).join(' '); return loc ? `${firstName}, ${loc}` : firstName; })()}
@@ -1298,7 +1299,7 @@ function TestimonialRandomBlock({ data, site, businessId }) {
       {data.heading && <SectionHeading site={site} headingStyle={data.heading_style || 'h1'} html={data.heading} />}
       {data.intro_body && <BodyText site={site} html={data.intro_body} />}
       <div style={{ marginTop: (data.heading || data.intro_body) ? '1rem' : 0, textAlign: data.align || 'left' }}>
-        <div className="site-rte" style={{ fontFamily: tFont, fontSize: tSize, color: tColor, lineHeight: tLineHeight }} dangerouslySetInnerHTML={{ __html: wrapTestimonialHtml(item.Content, tFont, tSize) }} />
+        <div className="site-rte" style={{ fontFamily: tFont, fontSize: tSize, color: tColor, lineHeight: tLineHeight }} dangerouslySetInnerHTML={{ __html: sanitizeHtml(wrapTestimonialHtml(item.Content, tFont, tSize))}} />
         <div style={{ textAlign: data.align || 'left', marginTop: '0.75rem' }}>
           <p style={{ margin: 0, fontWeight: 600, fontFamily: tFont, fontSize: tSize, color: tColor }}>
             — {(() => { const firstName = (item.AuthorName || 'Anonymous').split(' ')[0]; const loc = [item.City, item.State].filter(Boolean).join(' '); return loc ? `${firstName}, ${loc}` : firstName; })()}
@@ -1342,7 +1343,7 @@ function ContactBlock({ data, site }) {
         <SectionHeading site={site} centered>{data.heading || wp('heading_contact')}</SectionHeading>
         {data.sub_heading && (
           <div className="site-rte" style={{ color: '#6B7280', textAlign: 'center', marginBottom: '1.5rem', fontFamily: site.font_family, lineHeight: 1.7 }}
-               dangerouslySetInnerHTML={{ __html: addLinkTargets(data.sub_heading) }} />
+               dangerouslySetInnerHTML={{ __html: sanitizeHtml(addLinkTargets(data.sub_heading))}} />
         )}
         {/* Contact info */}
         <div className="flex flex-wrap gap-6 justify-center mb-6 text-sm text-gray-600">
@@ -1475,10 +1476,10 @@ function LinksBlock({ data, site }) {
                     </div>
                   )}
                   <div>
-                    <div dangerouslySetInnerHTML={{ __html: colorizeLinks(labelHtml) }} style={{ fontWeight: 600 }} />
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(colorizeLinks(labelHtml))}} style={{ fontWeight: 600 }} />
                     {item.description && (
                       <div
-                        dangerouslySetInnerHTML={{ __html: colorizeLinks(item.description) }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(colorizeLinks(item.description))}}
                         style={{ color: bodyColor, fontWeight: 400, marginTop: 3, lineHeight: 1.4, textDecoration: 'none' }}
                       />
                     )}
@@ -1528,7 +1529,7 @@ function SectionHeading({ children, html, site, centered, headingStyle }) {
     paddingBottom:  hasRule ? '2px' : undefined,
   };
   const Tag = tag;
-  if (html !== undefined) return <Tag style={style} dangerouslySetInnerHTML={{ __html: html }} />;
+  if (html !== undefined) return <Tag style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(html)}} />;
   return <Tag style={style}>{children}</Tag>;
 }
 function BodyText({ children, html, site }) {
@@ -1541,7 +1542,7 @@ function BodyText({ children, html, site }) {
     marginTop: (site.body_margin_top ?? 0) + 'px',
     marginBottom: (site.body_margin_bottom ?? 12) + 'px',
   };
-  if (html !== undefined) return <div className="site-rte" style={style} dangerouslySetInnerHTML={{ __html: addLinkTargets(html) }} />;
+  if (html !== undefined) return <div className="site-rte" style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(addLinkTargets(html))}} />;
   return <p style={{ ...style, whiteSpace: 'pre-wrap' }}>{children}</p>;
 }
 function PriceCard({ icon, name, price, unit, image, desc, tags, site }) {
@@ -2455,7 +2456,7 @@ export default function WebsitePublic() {
           ...(site.logo_url ? { image: site.logo_url } : {}),
         }}
       />
-      <style dangerouslySetInnerHTML={{ __html: typographyCss }} />
+      <style dangerouslySetInnerHTML={{ __html: sanitizeHtml(typographyCss)}} />
       {/* Preview banner */}
       {isPreview && (
         <div style={{ background: '#1E3A5F', color: '#fff', textAlign: 'center', padding: '0.5rem', fontSize: '0.8rem', fontFamily: 'Inter, sans-serif' }}>
@@ -2476,7 +2477,7 @@ export default function WebsitePublic() {
               padding: '5px 1.5rem', textAlign: site.top_bar_align || 'right',
             }}>
               <span style={{ fontSize: 13, color: site.top_bar_text_color || '#333' }}
-                dangerouslySetInnerHTML={{ __html: site.top_bar_html }} />
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(site.top_bar_html)}} />
             </div>
           )}
 
@@ -2749,7 +2750,7 @@ export default function WebsitePublic() {
                 <div style={{ position: 'relative', maxWidth: site.footer_content_width || '100%', margin: '0 auto' }}>
                   {footerHtml ? (
                     <div style={{ padding: '0.5rem 1rem', color: '#fff', lineHeight: 1.7 }}
-                      dangerouslySetInnerHTML={{ __html: footerHtml }} />
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerHtml)}} />
                   ) : null}
                 </div>
               </div>
@@ -2774,7 +2775,7 @@ export default function WebsitePublic() {
                 <div style={{ maxWidth: site.footer_content_width || '100%', margin: '0 auto' }}>
                   {footerHtml ? (
                     <div style={{ padding: '0.5rem 1rem', color: '#fff', lineHeight: 1.7 }}
-                      dangerouslySetInnerHTML={{ __html: footerHtml }} />
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerHtml)}} />
                   ) : null}
                 </div>
               </div>

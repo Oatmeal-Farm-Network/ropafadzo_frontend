@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import AccountLayout from "./AccountLayout";
+import { sanitizeHtml } from './sanitizeHtml';
 
 const apiBase = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -117,7 +118,7 @@ export default function AnimalDelete() {
               )}
               {animal.Description ? (
                 <div
-                  dangerouslySetInnerHTML={{ __html: animal.Description }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(animal.Description)}}
                   style={{ fontSize: 13, color: "#5a3e2b", lineHeight: 1.6, maxHeight: 120, overflow: "hidden",
                     maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)",
                     WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)" }}

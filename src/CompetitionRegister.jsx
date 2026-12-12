@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAccount } from './AccountContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -80,12 +81,12 @@ export default function CompetitionRegister() {
         <div className="text-sm text-gray-500 mb-5">{t('comp_reg.type_label')}</div>
 
         {cfg?.Description && (
-          <div className="prose prose-sm max-w-none mb-4" dangerouslySetInnerHTML={{ __html: cfg.Description }} />
+          <div className="prose prose-sm max-w-none mb-4" dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.Description)}} />
         )}
         {cfg?.RulesText && (
           <details className="mb-5">
             <summary className="text-sm font-medium text-[#3D6B34] cursor-pointer">{t('comp_reg.rules_label')}</summary>
-            <div className="prose prose-sm max-w-none mt-2" dangerouslySetInnerHTML={{ __html: cfg.RulesText }} />
+            <div className="prose prose-sm max-w-none mt-2" dangerouslySetInnerHTML={{ __html: sanitizeHtml(cfg.RulesText)}} />
           </details>
         )}
 

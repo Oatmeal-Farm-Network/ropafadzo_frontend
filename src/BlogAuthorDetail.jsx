@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -17,7 +18,7 @@ function renderContent(content) {
   } catch {
     return (
       <div style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word' }}
-        dangerouslySetInnerHTML={{ __html: content }} />
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(content)}} />
     );
   }
   return (
@@ -40,7 +41,7 @@ function renderContent(content) {
         return (
           <div key={i}
             style={{ fontSize: '1rem', color: '#1f2937', lineHeight: 1.8, wordBreak: 'break-word', marginBottom: '0.5rem' }}
-            dangerouslySetInnerHTML={{ __html: block.content || '' }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(block.content || '')}}
           />
         );
       })}

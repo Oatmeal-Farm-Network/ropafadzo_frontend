@@ -6,6 +6,7 @@ import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import { useLanguage } from './LanguageContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -142,7 +143,7 @@ export default function LivestockBreed() {
                 {breed.image_caption && (
                   <p
                     className="text-xs text-gray-500 mt-2 text-center"
-                    dangerouslySetInnerHTML={{ __html: breed.image_caption }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(breed.image_caption)}}
                   />
                 )}
               </div>
@@ -151,7 +152,7 @@ export default function LivestockBreed() {
             {/* Description */}
             <div
               className="text-sm text-gray-700 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: breed.description || '<p>No description available.</p>' }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(breed.description || '<p>No description available.</p>')}}
             />
           </div>
         )}

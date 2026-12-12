@@ -9,6 +9,7 @@ import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import { useLanguage } from './LanguageContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -617,7 +618,7 @@ export function LivestockAnimalDetailContent({
                     </p>
                     <div
                       className="text-sm text-gray-700 leading-relaxed prose prose-sm max-w-none"
-                      dangerouslySetInnerHTML={{ __html: animal.description }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(animal.description)}}
                     />
                   </div>
                 </>
@@ -760,7 +761,7 @@ export function LivestockAnimalDetailContent({
           </h2>
           <div
             className="text-sm text-gray-700 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: animal.description }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(animal.description)}}
           />
         </div>
       )}

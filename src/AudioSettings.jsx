@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AccountLayout from './AccountLayout';
 import { useAccount } from './AccountContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const STORAGE_MIC  = 'lavendir_mic_device_id';
 const STORAGE_SPK  = 'lavendir_spk_device_id';
@@ -263,8 +264,8 @@ export default function AudioSettings() {
         <div className="bg-purple-50 border border-purple-100 rounded-xl p-4 mb-6">
           <p className="text-sm font-semibold text-purple-800 mb-2">{t('audio_settings.tips_heading')}</p>
           <ul className="text-xs text-purple-700 space-y-1 list-disc list-inside">
-            <li dangerouslySetInnerHTML={{ __html: t('audio_settings.tip_1') }} />
-            <li dangerouslySetInnerHTML={{ __html: t('audio_settings.tip_2') }} />
+            <li dangerouslySetInnerHTML={{ __html: sanitizeHtml(t('audio_settings.tip_1'))}} />
+            <li dangerouslySetInnerHTML={{ __html: sanitizeHtml(t('audio_settings.tip_2'))}} />
             <li>{t('audio_settings.tip_3')}</li>
             <li>{t('audio_settings.tip_4')}</li>
             <li>{t('audio_settings.tip_5')}</li>

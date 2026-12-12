@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import EventAdminLayout from './EventAdminLayout';
 import RichTextEditor from './RichTextEditor';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API = import.meta.env.VITE_API_URL || '';
 const inp = "border border-gray-300 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-[#819360]";
@@ -293,7 +294,7 @@ function MenuTab({ eventId }) {
                 <div key={i.MenuItemID} className={`flex items-start justify-between bg-white border rounded-lg p-3 ${i.IsActive ? 'border-gray-200' : 'border-gray-200 opacity-50'}`}>
                   <div className="flex-1">
                     <div className="font-medium text-gray-900">{i.ItemName}</div>
-                    {i.ItemDescription && <div className="text-xs text-gray-600 mt-0.5" dangerouslySetInnerHTML={{ __html: i.ItemDescription }} />}
+                    {i.ItemDescription && <div className="text-xs text-gray-600 mt-0.5" dangerouslySetInnerHTML={{ __html: sanitizeHtml(i.ItemDescription)}} />}
                     <div className="flex gap-2 mt-1">
                       {i.IsVegetarian && <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">V</span>}
                       {i.IsVegan && <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">VG</span>}

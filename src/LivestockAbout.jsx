@@ -6,6 +6,7 @@ import Footer from './Footer';
 import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import { useLanguage } from './LanguageContext';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -188,7 +189,7 @@ export default function LivestockAbout() {
               )}
               <div
                 className="text-sm text-gray-700 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: info.about_html || '' }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(info.about_html || '')}}
               />
             </div>
 
@@ -209,7 +210,7 @@ export default function LivestockAbout() {
                   )}
                   <div
                     className="text-sm text-gray-700 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: section.content }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(section.content)}}
                   />
                 </div>
               </div>

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageMeta from './PageMeta';
+import { sanitizeHtml } from './sanitizeHtml';
 
 const NEWS_API = import.meta.env.VITE_NEWS_API_URL || import.meta.env.VITE_API_URL || '';
 
@@ -151,7 +152,7 @@ const ArticleDetail = () => {
       {article.content ? (
         <div style={{ position: 'relative' }}>
           <div className="article-content" style={{ fontSize: '1rem', lineHeight: 1.8, color: '#374151' }}
-            dangerouslySetInnerHTML={{ __html: displayContent }} />
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(displayContent)}} />
           {!isSignedIn && (
             <div style={{ marginTop: '1.5rem', padding: '1.25rem 1.5rem', background: 'linear-gradient(180deg, #f9fafb 0%, #eef2e8 100%)', border: '1px solid #d6dec5', borderRadius: '12px', textAlign: 'center' }}>
               <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#374151', marginBottom: '0.5rem' }}>
